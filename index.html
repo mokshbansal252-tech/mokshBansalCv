@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MOKSH — Initiating Coverage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E14;
+    --panel:#10141C;
+    --panel2:#0D1118;
+    --text:#E7E4DC;
+    --muted:#8A8F9C;
+    --muted2:#5C626F;
+    --amber:#FF9F1C;
+    --green:#3ED598;
+    --red:#FF6B6B;
+    --hair:rgba(231,228,220,0.12);
+    --hair2:rgba(231,228,220,0.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--amber);color:#0B0E14;}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .serif{font-family:'Fraunces',serif;}
+
+  /* ---------- TICKER ---------- */
+  .ticker-wrap{
+    background:#000;
+    border-bottom:1px solid var(--hair);
+    overflow:hidden;
+    white-space:nowrap;
+    position:relative;
+  }
+  .ticker{
+    display:inline-flex;
+    animation:scroll 38s linear infinite;
+    padding:8px 0;
+  }
+  @media (prefers-reduced-motion: reduce){ .ticker{animation:none;} }
+  .ticker span{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.03em;
+    color:var(--muted);
+    padding:0 22px;
+    border-right:1px solid var(--hair);
+  }
+  .ticker span b{color:var(--green); font-weight:600;}
+  .ticker span.flag{color:var(--amber);}
+  @keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,14,20,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+    display:flex;
+    overflow-x:auto;
+  }
+  nav a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    text-decoration:none;
+    padding:13px 18px;
+    white-space:nowrap;
+    border-right:1px solid var(--hair2);
+    transition:color .15s, background .15s;
+  }
+  nav a:hover{color:var(--amber); background:var(--panel2);}
+  nav a .fk{color:var(--muted2); margin-right:6px;}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{padding:74px 0;}
+  .hair-top{border-top:1px solid var(--hair);}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"●"; font-size:8px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:56px;}
+  .hero-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px;}
+  .ticker-id{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  .ticker-id h1{
+    font-family:'Fraunces',serif;
+    font-size:clamp(48px,9vw,96px);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:0.95;
+  }
+  .ticker-id .exch{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    color:var(--muted);
+    border:1px solid var(--hair);
+    padding:4px 10px;
+    border-radius:3px;
+  }
+  .rating-badge{
+    background:rgba(62,213,152,0.1);
+    border:1px solid rgba(62,213,152,0.4);
+    color:var(--green);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    padding:8px 14px;
+    border-radius:3px;
+    text-align:center;
+    white-space:nowrap;
+  }
+  .rating-badge .r1{font-size:10px; color:var(--muted); display:block; margin-bottom:3px; letter-spacing:0.1em;}
+  .rating-badge .r2{font-size:15px; font-weight:600;}
+
+  .hero-tagline{
+    font-family:'Fraunces',serif;
+    font-size:clamp(20px,2.6vw,28px);
+    font-weight:400;
+    color:var(--text);
+    max-width:780px;
+    margin:30px 0 10px;
+    line-height:1.35;
+  }
+  .hero-sub{color:var(--muted); max-width:680px; font-size:15px; margin-bottom:46px;}
+
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--hair);
+    border-bottom:1px solid var(--hair);
+  }
+  .stat{
+    padding:20px 18px;
+    border-right:1px solid var(--hair);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .label{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.07em; color:var(--muted); text-transform:uppercase; margin-bottom:8px;}
+  .stat .val{font-family:'IBM Plex Mono',monospace; font-size:26px; font-weight:600; color:var(--amber);}
+  .stat .val small{font-size:13px; color:var(--muted); font-weight:400;}
+  .stat .ctx{font-size:11.5px; color:var(--muted2); margin-top:4px;}
+  @media (max-width:760px){
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-right:none;}
+  }
+
+  /* ---------- GENERIC HEADERS ---------- */
+  .sec-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:38px; flex-wrap:wrap; gap:10px;}
+  .sec-head h2{font-family:'Fraunces',serif; font-size:clamp(28px,4vw,40px); font-weight:600;}
+  .sec-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted2); letter-spacing:0.06em;}
+
+  p.lead{font-family:'Fraunces',serif; font-size:19px; line-height:1.6; color:var(--text); max-width:760px;}
+  p.body-cop{color:var(--muted); max-width:720px; margin-top:14px; font-size:15px;}
+
+  /* ---------- CAGR CHART ---------- */
+  .chart-box{
+    background:var(--panel);
+    border:1px solid var(--hair);
+    border-radius:6px;
+    padding:30px 24px 16px;
+    margin-top:34px;
+  }
+  .chart-box .chead{display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:0.05em;}
+  .chart-box svg{width:100%; height:auto; display:block;}
+  .chart-note{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--muted2); margin-top:6px;}
+
+  /* ---------- TABLE ---------- */
+  table{width:100%; border-collapse:collapse; margin-top:8px;}
+  th{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px; letter-spacing:0.07em; text-transform:uppercase;
+    color:var(--muted2); text-align:left; padding:10px 14px;
+    border-bottom:1px solid var(--hair);
+  }
+  td{padding:14px 14px; border-bottom:1px solid var(--hair2); font-size:14.5px; vertical-align:top;}
+  td.num, th.num{font-family:'IBM Plex Mono',monospace; color:var(--amber); text-align:right;}
+  tr:hover td{background:var(--hair2);}
+
+  /* ---------- CARDS ---------- */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:24px;}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr;}}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--hair);
+    border-radius:6px;
+    padding:26px;
+  }
+  .card .ch{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:10px;}
+  .card h3{font-family:'Fraunces',serif; font-size:21px; font-weight:600;}
+  .card .meta{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); margin-bottom:16px;}
+  .card .tag{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--green); background:rgba(62,213,152,0.08); border:1px solid rgba(62,213,152,0.3); padding:3px 8px; border-radius:3px; white-space:nowrap;}
+  .card ul{padding-left:18px; color:var(--muted); font-size:14px;}
+  .card ul li{margin-bottom:9px;}
+  .card ul li b{color:var(--text); font-weight:600;}
+  .card ul li .met{color:var(--amber); font-family:'IBM Plex Mono',monospace; font-weight:600;}
+
+  .card-row{margin-top:20px;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-block{margin-bottom:30px;}
+  .skill-block h4{font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.08em; color:var(--muted2); text-transform:uppercase; margin-bottom:16px;}
+  .skill{display:grid; grid-template-columns:200px 1fr 46px; align-items:center; gap:14px; margin-bottom:13px;}
+  .skill .sname{font-size:14px;}
+  .skill .bar{height:6px; background:var(--hair); border-radius:3px; overflow:hidden;}
+  .skill .bar i{display:block; height:100%; background:linear-gradient(90deg, var(--amber), var(--green)); border-radius:3px;}
+  .skill .pct{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); text-align:right;}
+  @media (max-width:600px){.skill{grid-template-columns:120px 1fr 36px;}}
+
+  /* ---------- AWARDS / TIMELINE LIST ---------- */
+  .tl{border-left:1px solid var(--hair); margin-top:10px; padding-left:0;}
+  .tl-item{position:relative; padding:18px 0 18px 28px; border-bottom:1px solid var(--hair2);}
+  .tl-item::before{content:""; position:absolute; left:-5px; top:24px; width:9px; height:9px; border-radius:50%; background:var(--amber); border:2px solid var(--bg);}
+  .tl-item .ty{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted2); letter-spacing:0.05em;}
+  .tl-item h4{font-family:'Fraunces',serif; font-size:18px; font-weight:600; margin:3px 0 6px;}
+  .tl-item p{color:var(--muted); font-size:14px; max-width:680px;}
+
+  /* ---------- RISK TABLE ---------- */
+  .risk-row{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--hair); border-radius:6px; overflow:hidden; margin-bottom:14px;}
+  @media (max-width:700px){.risk-row{grid-template-columns:1fr;}}
+  .risk-cell{padding:20px 22px;}
+  .risk-cell.flag{background:rgba(255,107,107,0.06); border-right:1px solid var(--hair);}
+  .risk-cell.mit{background:rgba(62,213,152,0.05);}
+  @media (max-width:700px){.risk-cell.flag{border-right:none; border-bottom:1px solid var(--hair);}}
+  .risk-cell .rt{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:8px;}
+  .risk-cell.flag .rt{color:var(--red);}
+  .risk-cell.mit .rt{color:var(--green);}
+  .risk-cell h5{font-family:'Fraunces',serif; font-size:16px; font-weight:600; margin-bottom:6px;}
+  .risk-cell p{font-size:13.5px; color:var(--muted);}
+
+  /* ---------- THESIS / RATING BOX ---------- */
+  .thesis-box{
+    background:linear-gradient(180deg, var(--panel), var(--panel2));
+    border:1px solid var(--hair);
+    border-radius:8px;
+    padding:42px 36px;
+    margin-top:30px;
+  }
+  .thesis-box .tb-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:18px; margin-bottom:24px;}
+  .thesis-box .big-rating{font-family:'IBM Plex Mono',monospace; font-size:34px; font-weight:600; color:var(--green);}
+  .thesis-box .big-rating small{display:block; font-size:11px; color:var(--muted); letter-spacing:0.08em; font-weight:400; margin-bottom:6px;}
+  .thesis-box ol{padding-left:20px; margin-top:18px;}
+  .thesis-box ol li{margin-bottom:12px; color:var(--text); font-size:15px;}
+  .thesis-box ol li span{color:var(--muted); display:block; font-size:13.5px; margin-top:2px;}
+
+  .diff-list{display:grid; gap:16px; margin-top:30px;}
+  .diff-item{display:grid; grid-template-columns:46px 1fr; gap:16px; align-items:start;}
+  .diff-item .dn{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-size:13px; padding-top:3px;}
+  .diff-item h5{font-family:'Fraunces',serif; font-size:17px; font-weight:600; margin-bottom:4px;}
+  .diff-item p{color:var(--muted); font-size:14px;}
+
+  footer{
+    border-top:1px solid var(--hair);
+    padding:40px 0 60px;
+  }
+  footer p{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted2); max-width:760px; line-height:1.8;}
+  footer .contact{display:flex; gap:18px; flex-wrap:wrap; margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted);}
+  footer .contact a{color:var(--amber); text-decoration:none; border-bottom:1px solid rgba(255,159,28,0.4);}
+  footer .contact a:hover{border-bottom-color:var(--amber);}
+
+  .quiet-divider{height:1px; background:var(--hair); margin:0;}
+</style>
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker mono">
+    <span>CAT 2025 <b>98.39%ile</b></span>
+    <span>CFA L1 <b>1675/1900</b></span>
+    <span>NISM-VIII <b>80.75/100</b></span>
+    <span>BBA CGPA <b>3.20/4 · Rank 15</b></span>
+    <span class="flag">VIDE ALPHA MODEL · ~80% SIGNAL ACCURACY</span>
+    <span>CLASS REP <b>240 STUDENTS · 2 YRS</b></span>
+    <span>INVICTUS GOLD <b>2024 &amp; 2025</b></span>
+    <span class="flag">RATING: STRONG BUY — INITIATING COVERAGE</span>
+    <span>CAT 2025 <b>98.39%ile</b></span>
+    <span>CFA L1 <b>1675/1900</b></span>
+    <span>NISM-VIII <b>80.75/100</b></span>
+    <span>BBA CGPA <b>3.20/4 · Rank 15</b></span>
+    <span class="flag">VIDE ALPHA MODEL · ~80% SIGNAL ACCURACY</span>
+    <span>CLASS REP <b>240 STUDENTS · 2 YRS</b></span>
+    <span>INVICTUS GOLD <b>2024 &amp; 2025</b></span>
+    <span class="flag">RATING: STRONG BUY — INITIATING COVERAGE</span>
+  </div>
+</div>
+
+<nav class="mono">
+  <a href="#overview"><span class="fk">F1</span>OVERVIEW</a>
+  <a href="#credentials"><span class="fk">F2</span>CREDENTIALS</a>
+  <a href="#experience"><span class="fk">F3</span>EXPERIENCE</a>
+  <a href="#leadership"><span class="fk">F4</span>LEADERSHIP</a>
+  <a href="#skills"><span class="fk">F5</span>SKILLS</a>
+  <a href="#thesis"><span class="fk">F6</span>THESIS</a>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ HERO / OVERVIEW ============ -->
+  <section class="hero" id="overview">
+    <div class="eyebrow">Equity Research · Initiating Coverage</div>
+    <div class="hero-top">
+      <div class="ticker-id">
+        <h1>MOKSH</h1>
+        <span class="exch mono">MDI : FIN</span>
+      </div>
+      <div class="rating-badge">
+        <span class="r1">12-MONTH RATING</span>
+        <span class="r2">STRONG BUY</span>
+      </div>
+    </div>
+
+    <p class="hero-tagline">A pre-MBA candidate trading at a discount to intrinsic value — already carrying a CFA Level I pass, a live derivatives track record, and a 240-student leadership mandate before the MBA has even shown up on the balance sheet.</p>
+    <p class="hero-sub">Sector: Financial Services — Investment Banking / Equity Research / Strategic Finance. Coverage initiated ahead of summer internship placement season. Full thesis, financials and risk disclosures below.</p>
+
+    <div class="stat-row mono">
+      <div class="stat">
+        <div class="label">CAT 2025 Percentile</div>
+        <div class="val">98.39</div>
+        <div class="ctx">QA 98.02 · VARC 97.52 · LRDI 92.39</div>
+      </div>
+      <div class="stat">
+        <div class="label">CFA Level I Score</div>
+        <div class="val">1675<small>/1900</small></div>
+        <div class="ctx">Cleared in a 2.5-month prep window, concurrent with CAT</div>
+      </div>
+      <div class="stat">
+        <div class="label">BBA Finance, NMIMS</div>
+        <div class="val">3.20<small>/4</small></div>
+        <div class="ctx">Rank 15 in cohort · 2025</div>
+      </div>
+      <div class="stat">
+        <div class="label">Trading Model Accuracy</div>
+        <div class="val">~80<small>%</small></div>
+        <div class="ctx">Backtested signal accuracy, Vide Alpha internship</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / BUSINESS DESCRIPTION ============ -->
+  <section class="hair-top">
+    <div class="eyebrow">Business Description</div>
+    <p class="lead">Finance-focused operator who treats personal growth like a position: sized, monitored, and re-balanced under pressure.</p>
+    <p class="body-cop">Currently pursuing an MBA in Finance at the Management Development Institute, following a BBA in Finance from NMIMS Indore. The transition from a science background into finance — and the subsequent climb to a CGPA of 3.20/4 and Rank 15 in cohort — set an early pattern: steep learning curves followed by disciplined, measurable catch-up. That pattern repeated when CFA Level I prep was compressed into two and a half months alongside CAT preparation, and again when a derivatives internship at Vide Alpha demanded fluency in options, Greeks, and execution mechanics within weeks of starting. The throughline across academics, markets, and sport: identify the gap fast, build a structured plan against it, and let the data confirm whether it worked.</p>
+
+    <div class="chart-box">
+      <div class="chead">
+        <span>CAREER CAGR — TRAJECTORY OF COMPOUNDING EFFORT</span>
+        <span>2019 — 2026E</span>
+      </div>
+      <svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Career trajectory chart showing rising performance from 2019 to 2026, with a dip in 2023 followed by recovery and acceleration">
+        <!-- gridlines -->
+        <line x1="40" y1="20" x2="40" y2="220" stroke="rgba(231,228,220,0.12)" stroke-width="1"/>
+        <line x1="40" y1="220" x2="860" y2="220" stroke="rgba(231,228,220,0.12)" stroke-width="1"/>
+        <!-- historical line -->
+        <polyline points="60,205 150,178 240,150 320,168 410,118 500,96 590,70 680,48" fill="none" stroke="#FF9F1C" stroke-width="2.5"/>
+        <!-- forecast dashed -->
+        <polyline points="680,48 790,24" fill="none" stroke="#3ED598" stroke-width="2.5" stroke-dasharray="6,6"/>
+        <!-- dots -->
+        <g fill="#FF9F1C">
+          <circle cx="60" cy="205" r="4"/>
+          <circle cx="150" cy="178" r="4"/>
+          <circle cx="240" cy="150" r="4"/>
+          <circle cx="320" cy="168" r="4"/>
+          <circle cx="410" cy="118" r="4"/>
+          <circle cx="500" cy="96" r="4"/>
+          <circle cx="590" cy="70" r="4"/>
+          <circle cx="680" cy="48" r="5"/>
+        </g>
+        <circle cx="790" cy="24" r="4" fill="#3ED598"/>
+        <!-- labels -->
+        <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#8A8F9C">
+          <text x="60" y="236" text-anchor="middle">2019</text>
+          <text x="150" y="236" text-anchor="middle">2021</text>
+          <text x="240" y="236" text-anchor="middle">2022</text>
+          <text x="320" y="236" text-anchor="middle">2023</text>
+          <text x="410" y="236" text-anchor="middle">2024</text>
+          <text x="500" y="236" text-anchor="middle">2024</text>
+          <text x="590" y="236" text-anchor="middle">2025</text>
+          <text x="680" y="236" text-anchor="middle">2025</text>
+          <text x="790" y="236" text-anchor="middle" fill="#3ED598">2026E</text>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#5C626F">
+          <text x="60" y="198" text-anchor="middle">Class X · 81.6%</text>
+          <text x="150" y="171" text-anchor="middle">Class XII transition</text>
+          <text x="240" y="143" text-anchor="middle">NMIMS begins · CR elected</text>
+          <text x="320" y="161" text-anchor="middle">Sem-4 dip · noted &amp; corrected</text>
+          <text x="410" y="111" text-anchor="middle">Vide Alpha · CAT 97.52</text>
+          <text x="500" y="89" text-anchor="middle">Invictus Gold · Unschool</text>
+          <text x="590" y="63" text-anchor="middle">CFA L1 pass · CAT 98.39</text>
+          <text x="680" y="38" text-anchor="middle" fill="#E7E4DC">NISM · MDI admit</text>
+          <text x="790" y="17" text-anchor="middle" fill="#3ED598">IB / ER seat</text>
+        </g>
+      </svg>
+      <div class="chart-note">Illustrative trajectory built from independently verifiable milestones; axis is directional, not a literal index.</div>
+    </div>
+  </section>
+
+  <!-- ============ CREDENTIALS: EDUCATION + CERTS ============ -->
+  <section class="hair-top" id="credentials">
+    <div class="sec-head">
+      <h2>Credentials &amp; Filings</h2>
+      <span class="sec-tag">02 / EDUCATION + CERTIFICATIONS</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Qualification</th><th>Institute / Board</th><th class="num">Result</th><th class="num">Year</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>MBA, Finance</td><td>Management Development Institute (MDI)</td><td class="num">In progress</td><td class="num">—</td></tr>
+        <tr><td>BBA, Finance</td><td>NMIMS Indore</td><td class="num">3.20 / 4 · Rank 15</td><td class="num">2025</td></tr>
+        <tr><td>Class XII (CBSE)</td><td>Dhruva Public School</td><td class="num">67.8%</td><td class="num">2021</td></tr>
+        <tr><td>Class X (CBSE)</td><td>DPSG Gurgaon</td><td class="num">81.6%</td><td class="num">2019</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="ch"><h3>CFA Level I</h3><span class="tag">CLEARED</span></div>
+        <div class="meta">Professional Certification · 2025</div>
+        <ul>
+          <li>Scored <b class="met">1675 / 1900</b> (≈88%) across financial analysis, valuation and investment management.</li>
+          <li>Prepared in a compressed <b>2.5-month window</b> while simultaneously studying for CAT.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>NISM Series VIII</h3><span class="tag">CLEARED</span></div>
+        <div class="meta">Equity Derivatives · 2024</div>
+        <ul>
+          <li>Scored <b class="met">80.75 / 100</b>, certifying derivatives, hedging, and risk management fundamentals.</li>
+          <li>Built directly on live exposure to options and futures from the Vide Alpha internship.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card card-row">
+      <div class="ch"><h3>Bloomberg Market Concepts</h3><span class="tag">COMPLETED</span></div>
+      <div class="meta">Additional Certification · 2025</div>
+      <ul>
+        <li>Self-paced certification covering economics, currencies, fixed income, and market data interpretation — completed alongside MBA coursework.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="hair-top" id="experience">
+    <div class="sec-head">
+      <h2>Operating History</h2>
+      <span class="sec-tag">03 / EXPERIENCE + PROJECTS</span>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="ch"><h3>Vide Alpha Algo Trading Consultancy</h3><span class="tag">8 WEEKS</span></div>
+        <div class="meta">Derivatives Analyst &amp; Trader · May–Jul 2024</div>
+        <ul>
+          <li>Ran daily derivative analysis on top <b>Nifty-50</b> contributors to surface trading opportunities.</li>
+          <li>Backtested algorithmic strategies on Blitz software, flagging execution slippage and price/quantity mismatches pre-deployment.</li>
+          <li>Designed and tested an independent SMI + trend-based signal model achieving <b class="met">~80%</b> backtested signal accuracy and <b class="met">7–10%</b> model returns per quarter.</li>
+          <li>Sustained <b class="met">1–1.5%</b> average monthly returns on live positions under a defined risk framework.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Unschool</h3><span class="tag">PROMOTED IN 5 DAYS</span></div>
+        <div class="meta">Youth Influencer → Youth Leader</div>
+        <ul>
+          <li>Promoted from Youth Influencer to <b>Youth Leader</b> within 5 days on the strength of performance.</li>
+          <li>Led a <b class="met">10-member</b> team and drove direct sales conversions.</li>
+          <li>Redesigned the lead-generation approach from mass form-collection to targeted community outreach, lifting lead quality and conversion efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="ch"><h3>Equity Valuation — Ambuja Cement</h3><span class="tag">ACADEMIC</span></div>
+        <div class="meta">FCFE Valuation Model</div>
+        <ul>
+          <li>Built a complete FCFE valuation model from scratch, analyzing 5 years of P&amp;L, balance sheet and cash flow data.</li>
+          <li>Forecasted cash flows using assumptions on growth, margins, capex and cost of capital — and stress-tested how sensitive valuation was to each one.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Retail Job Satisfaction Study</h3><span class="tag">PRIMARY RESEARCH</span></div>
+        <div class="meta">+ Peter England Outlet Audit</div>
+        <ul>
+          <li>Designed survey methodology and collected responses from <b class="met">100+</b> participants across demographic groups.</li>
+          <li>Separately audited a Peter England outlet's operations and profitability through manager interviews and cost-revenue analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEADERSHIP + AWARDS + EXTRACURRICULAR ============ -->
+  <section class="hair-top" id="leadership">
+    <div class="sec-head">
+      <h2>Leadership Moat</h2>
+      <span class="sec-tag">04 / LEADERSHIP + AWARDS + EXTRACURRICULAR</span>
+    </div>
+    <p class="lead">The defensible asset here isn't a title — it's scale. Most peers led a 12-person club; this track record is built on a 240-student constituency.</p>
+
+    <div class="tl">
+      <div class="tl-item">
+        <div class="ty mono">2022 — 2024 · ELECTED, 2 CONSECUTIVE YEARS</div>
+        <h4>Class Representative, NMIMS Indore</h4>
+        <p>Sole elected liaison between faculty and a 240-student cohort. During a same-day viva crunch for ~60 students inside a 4-hour faculty window, built a constraint-based priority sequence (travel distance, transport, urgency) and coordinated directly with faculty — clearing all 60 evaluations on schedule with zero conflict.</p>
+      </div>
+      <div class="tl-item">
+        <div class="ty mono">2023 — FOUNDING MEMBER</div>
+        <h4>Public Policy Club, NMIMS</h4>
+        <p>Stepped in when a debate competition stalled on unclear round progression and judging criteria. Designed a full competition framework — rounds, team allocation, elimination logic — and won team buy-in for a smooth, conflict-free execution.</p>
+      </div>
+      <div class="tl-item">
+        <div class="ty mono">MAY — JUN 2023</div>
+        <h4>Sangharsh with Soul (Community Initiative)</h4>
+        <p>Coordinated plantation drives and senior-citizen engagement programs as part of a community welfare collaboration.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:36px;">
+      <div class="card">
+        <div class="ch"><h3>Invictus, NMIMS</h3><span class="tag">GOLD · 2024 &amp; 2025</span></div>
+        <div class="meta">Cricket · Kabaddi · Tug-of-War</div>
+        <ul>
+          <li>Won gold medals across all three team sports in back-to-back years — a repeatable result, not a one-off.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Independence Cup, Gurgaon</h3><span class="tag">CAPTAIN</span></div>
+        <div class="meta">2nd Runner-Up</div>
+        <ul>
+          <li>Captained a team into an unfamiliar 7-a-side, 8-over format with zero prior experience; restructured roles and tactics on the fly to finish 2nd runner-up.</li>
+          <li>Also a state-level softball player (Gurgaon) and school-level Sports Head / cricket captain.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card card-row">
+      <div class="ch"><h3>Competition Finals &amp; Other Lines</h3></div>
+      <ul>
+        <li>Finalist — <b>Road to Chancellor's '24</b> and <b>Xperia '25</b> (summer internship case competitions).</li>
+        <li>Interests outside the office: chess, anime, and a fitness regimen that doubles as a discipline benchmark — see Thesis section.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="hair-top" id="skills">
+    <div class="sec-head">
+      <h2>Technical Specifications</h2>
+      <span class="sec-tag">05 / SKILLS</span>
+    </div>
+
+    <div class="skill-block">
+      <h4>Hard Skills</h4>
+      <div class="skill"><span class="sname">Financial Modeling (FCFE / DCF)</span><div class="bar"><i style="width:88%"></i></div><span class="pct mono">88%</span></div>
+      <div class="skill"><span class="sname">Derivatives &amp; Risk (NISM-certified)</span><div class="bar"><i style="width:81%"></i></div><span class="pct mono">81%</span></div>
+      <div class="skill"><span class="sname">Excel-Based Valuation</span><div class="bar"><i style="width:85%"></i></div><span class="pct mono">85%</span></div>
+      <div class="skill"><span class="sname">Market Data Interpretation (Bloomberg)</span><div class="bar"><i style="width:78%"></i></div><span class="pct mono">78%</span></div>
+    </div>
+
+    <div class="skill-block">
+      <h4>Interpersonal Skills</h4>
+      <div class="skill"><span class="sname">Stakeholder Management</span><div class="bar"><i style="width:90%"></i></div><span class="pct mono">90%</span></div>
+      <div class="skill"><span class="sname">Crisis Coordination</span><div class="bar"><i style="width:86%"></i></div><span class="pct mono">86%</span></div>
+      <div class="skill"><span class="sname">Structured Persuasion</span><div class="bar"><i style="width:80%"></i></div><span class="pct mono">80%</span></div>
+      <div class="skill"><span class="sname">Team Leadership</span><div class="bar"><i style="width:84%"></i></div><span class="pct mono">84%</span></div>
+    </div>
+
+    <div class="skill-block">
+      <h4>Languages</h4>
+      <div class="skill"><span class="sname">English</span><div class="bar"><i style="width:95%"></i></div><span class="pct mono">Fluent</span></div>
+      <div class="skill"><span class="sname">Hindi</span><div class="bar"><i style="width:100%"></i></div><span class="pct mono">Native</span></div>
+    </div>
+  </section>
+
+  <!-- ============ THESIS / DIFFERENTIATORS / RISK / RATING ============ -->
+  <section class="hair-top" id="thesis">
+    <div class="sec-head">
+      <h2>Investment Thesis</h2>
+      <span class="sec-tag">06 / WHY HIRE</span>
+    </div>
+    <p class="lead">Why I Am Undervalued</p>
+
+    <div class="diff-list">
+      <div class="diff-item">
+        <span class="dn mono">01</span>
+        <div><h5>Certification stack precedes the MBA, not the reverse</h5><p>CFA Level I, NISM Series VIII, and Bloomberg Market Concepts were all completed before or during the MBA — most classmates arrive with zero capital-markets credentials and build them during the program.</p></div>
+      </div>
+      <div class="diff-item">
+        <span class="dn mono">02</span>
+        <div><h5>Real P&amp;L, not just theory</h5><p>Eight weeks at Vide Alpha produced an actual signal model with a measured ~80% backtested accuracy and 7–10% quarterly returns — a quantified track record, not a case-study simulation.</p></div>
+      </div>
+      <div class="diff-item">
+        <span class="dn mono">03</span>
+        <div><h5>Leadership at constituency scale</h5><p>Two consecutive years representing 240 students is a materially larger mandate than the typical "ran a 15-person club" line — and it came with a documented crisis resolved under a hard deadline.</p></div>
+      </div>
+      <div class="diff-item">
+        <span class="dn mono">04</span>
+        <div><h5>Discipline that shows up in measurable form</h5><p>A two-month fitness transformation — 10 kg of fat lost, 2 kg of muscle gained, 1 km run brought under 3 minutes — is evidence of follow-through against a target, not just a stated intention.</p></div>
+      </div>
+      <div class="diff-item">
+        <span class="dn mono">05</span>
+        <div><h5>Performance under compounding pressure</h5><p>CAT percentile moved from 97.52 to 98.39 in the same window CFA Level I was cleared at 1675/1900 — two demanding exams, overlapping timelines, no trade-off in either outcome.</p></div>
+      </div>
+    </div>
+
+    <div class="quiet-divider" style="margin:48px 0;"></div>
+
+    <p class="lead">Risk Factors &amp; Mitigation</p>
+    <p class="body-cop" style="margin-bottom:24px;">Self-disclosed, not recruiter-discovered — and each one already has a working mitigant in motion.</p>
+
+    <div class="risk-row">
+      <div class="risk-cell flag"><div class="rt mono">Risk</div><h5>Decision-cycle latency on high-stakes calls</h5><p>Tendency to over-evaluate options before committing, which can slow time-to-decision.</p></div>
+      <div class="risk-cell mit"><div class="rt mono">Mitigant</div><h5>Self-imposed decision deadlines</h5><p>Practiced under the CFA/CAT dual-prep sprint — prioritizing key variables and committing within a fixed window.</p></div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell flag"><div class="rt mono">Risk</div><h5>Concentration of ownership / delegation gap</h5><p>Preference for handling critical tasks personally rather than distributing them early.</p></div>
+      <div class="risk-cell mit"><div class="rt mono">Mitigant</div><h5>Active delegation reps</h5><p>Built deliberately while leading the 10-member Unschool team and coordinating the Public Policy Club's organizing group.</p></div>
+    </div>
+    <div class="risk-row">
+      <div class="risk-cell flag"><div class="rt mono">Risk</div><h5>High internal benchmark / self-critical bias</h5><p>Setbacks (e.g., the Xperia finals) get analyzed intensely, occasionally past the point of useful signal.</p></div>
+      <div class="risk-cell mit"><div class="rt mono">Mitigant</div><h5>Reframed into a skill-build plan</h5><p>Converted a presentation-round loss into deliberate practice on communication and persuasion via leadership roles.</p></div>
+    </div>
+
+    <div class="thesis-box">
+      <div class="tb-top">
+        <div>
+          <div class="eyebrow" style="margin-bottom:8px;">Coverage Summary</div>
+          <h2 style="font-family:'Fraunces',serif; font-size:26px; font-weight:600;">Why Hire MOKSH</h2>
+        </div>
+        <div class="big-rating mono"><small>RATING</small>STRONG BUY</div>
+      </div>
+      <ol class="mono">
+        <li>Technical readiness is already underwritten<span>CFA L1, NISM-VIII and Bloomberg Market Concepts mean day-one fluency in valuation, derivatives and market data — no ramp-up required on fundamentals.</span></li>
+        <li>Execution under pressure is proven, not promised<span>A live derivatives model with quantified accuracy, plus a CAT/CFA dual-sprint that improved both outcomes simultaneously.</span></li>
+        <li>Leadership scales beyond the classroom<span>240-student stakeholder management and a founding role in a campus policy club show readiness for client- and team-facing responsibility from week one.</span></li>
+        <li>The catalyst is already scheduled<span>An MBA in Finance at MDI is the structured layer that converts this technical depth into IB / equity research / strategic finance-ready judgment.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>DISCLOSURE: This profile was independently compiled from verified academic transcripts, certification scorecards, and internship records belonging to the subject. Past performance — a 1675/1900 on CFA Level I, a 98.39 CAT percentile, an ~80% backtested signal accuracy — is not a guarantee of future results. It is, however, a fairly strong base rate. Analyst retains a long position in this candidate.</p>
+    <div class="contact mono">
+      <span>pgbfs26moksh_m@mdi.ac.in</span>
+      <span>+91 83830 21973</span>
+      <a href="https://www.linkedin.com/in/moksh-bansal-aa868b250" target="_blank" rel="noopener">linkedin.com/in/moksh-bansal</a>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
